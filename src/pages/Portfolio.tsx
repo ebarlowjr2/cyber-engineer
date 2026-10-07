@@ -4,6 +4,8 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageLayout } from '../components/PageLayout'
 import { expertiseAreas } from '../data/portfolio'
+import { techStack } from '../data/resume'
+import { RecruiterPathNav } from '../components/RecruiterPathNav'
 
 const filters = ['All', 'Cyber Ops', 'Compliance', 'Architecture', 'Vulnerability', 'Intelligence', 'Systems']
 
@@ -83,6 +85,51 @@ export default function Portfolio() {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <RecruiterPathNav active="expertise" />
+
+      <section id="core-tech-stack" className="scroll-mt-32 bg-gray-100 px-4 py-12 dark:bg-gray-800/50 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 max-w-3xl">
+            <p className="font-mono text-sm text-green-500">Operational Toolkit</p>
+            <h2 className="text-4xl font-black tracking-tight">Core Tech Stack</h2>
+            <p className="mt-3 text-gray-600 dark:text-gray-300">
+              The security, infrastructure, cloud, and response technologies supporting the capabilities below.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {techStack.map((stack, index) => (
+              <article
+                key={stack.title}
+                className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg shadow-gray-950/5 transition hover:border-green-500 hover:shadow-green-500/10 dark:border-gray-800 dark:bg-gray-900"
+              >
+                <div className="grid sm:grid-cols-[0.3fr_0.7fr]">
+                  <div className="relative min-h-40 overflow-hidden bg-gray-950 p-6">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,197,94,0.35),transparent_35%),linear-gradient(135deg,rgba(15,23,42,0.15),rgba(15,23,42,0.96))]" />
+                    <div className="relative flex h-full min-h-28 flex-col justify-between">
+                      <span className="w-fit rounded-full border border-green-500/40 bg-green-500/10 px-3 py-1 font-mono text-xs text-green-300">
+                        STACK_{String(index + 1).padStart(2, '0')}
+                      </span>
+                      <stack.icon className="text-green-400" size={32} />
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <h3 className="mb-4 text-xl font-black tracking-tight">{stack.title}</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {stack.items.map((item) => (
+                        <span key={item} className="rounded-full bg-green-500/15 px-3 py-1 text-sm font-medium text-green-700 dark:text-green-400">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

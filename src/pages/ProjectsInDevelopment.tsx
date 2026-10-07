@@ -2,6 +2,7 @@ import '../App.css'
 import { ArrowRight, ExternalLink, Github, Mail, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageLayout } from '../components/PageLayout'
+import { RecruiterPathNav } from '../components/RecruiterPathNav'
 import { featuredProjects } from '../data/projects'
 
 const nuclearCommandCenterUrl = 'https://nuclear-central-command.vercel.app/'
@@ -51,6 +52,8 @@ export default function ProjectsInDevelopment() {
           </p>
         </div>
       </section>
+
+      <RecruiterPathNav active="projects" />
 
       <section className="border-y border-gray-200 bg-white px-4 py-4 dark:border-gray-800 dark:bg-gray-900 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-wrap gap-3">
