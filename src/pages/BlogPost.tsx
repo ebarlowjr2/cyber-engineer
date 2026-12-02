@@ -48,18 +48,23 @@ const markdownComponents: Components = {
     <h3 className="mt-8 mb-3 text-xl font-bold text-gray-950 dark:text-white">{children}</h3>
   ),
   p: ({ children }) => (
-    <p className="mb-5 text-lg leading-8 text-slate-700 dark:text-slate-300">{children}</p>
+    <p className="mb-5 text-base leading-7 text-slate-700 dark:text-slate-300 sm:text-lg sm:leading-8">{children}</p>
   ),
   ul: ({ children }) => (
     <ul className="mb-8 grid gap-3 text-slate-700 dark:text-slate-300">{children}</ul>
   ),
   li: ({ children }) => (
-    <li className="flex gap-3 text-lg leading-7">
+    <li className="flex gap-3 text-base leading-7 sm:text-lg">
       <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-green-500" />
       <span>{children}</span>
     </li>
   ),
   strong: ({ children }) => <strong className="font-black text-slate-950 dark:text-white">{children}</strong>,
+  a: ({ href, title, children }) => (
+    <a href={href} title={title} className="font-semibold text-green-700 underline underline-offset-2 dark:text-green-400">
+      {children}
+    </a>
+  ),
   code: ({ className, children, ...props }) => {
     const codeText = String(children).replace(/\n$/, '')
     const language = /language-(\w+)/.exec(className || '')?.[1] ?? 'terminal'
@@ -84,14 +89,14 @@ const markdownComponents: Components = {
             <Terminal size={14} /> {language}
           </span>
         </div>
-        <pre className="overflow-x-auto p-5 text-sm leading-7 text-green-200">
-          <code className={className} {...props}>{codeText}</code>
+        <pre className="overflow-x-auto p-4 text-sm leading-7 text-green-200 sm:p-5">
+          <code className={language === 'openssl' ? `${className} whitespace-pre-wrap break-words` : className} {...props}>{codeText}</code>
         </pre>
       </div>
     )
   },
   blockquote: ({ children }) => (
-    <blockquote className="my-8 rounded-2xl border border-green-500/30 bg-green-500/10 p-6 text-slate-800 shadow-lg shadow-green-950/5 dark:text-green-50">
+    <blockquote className="my-8 rounded-2xl border border-green-500/30 bg-green-500/10 p-4 text-slate-800 shadow-lg shadow-green-950/5 dark:text-green-50 sm:p-6">
       {children}
     </blockquote>
   ),
@@ -156,7 +161,7 @@ export default function BlogPost() {
             Back to Blog
           </Link>
 
-          <header className="mb-10 rounded-[2rem] border border-slate-900/10 bg-white/90 p-6 shadow-2xl shadow-slate-900/10 backdrop-blur dark:border-green-500/20 dark:bg-slate-950/80 dark:shadow-green-950/20 md:p-10">
+          <header className="mb-8 rounded-[2rem] border border-slate-900/10 bg-white/90 p-4 shadow-2xl shadow-slate-900/10 backdrop-blur dark:border-green-500/20 dark:bg-slate-950/80 dark:shadow-green-950/20 sm:mb-10 sm:p-6 md:p-10">
             <div className="mb-6 flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-2 rounded-full bg-green-500/15 px-3 py-1 text-sm font-bold uppercase tracking-[0.18em] text-green-700 dark:text-green-300">
                 <ShieldCheck size={16} /> {post.category} Field Note
@@ -165,8 +170,8 @@ export default function BlogPost() {
                 Quick Read
               </span>
             </div>
-            <h1 className="mb-6 text-4xl font-black tracking-tight text-slate-950 dark:text-white md:text-6xl">{post.title}</h1>
-            <p className="mb-8 max-w-3xl text-xl leading-8 text-slate-600 dark:text-slate-300">{post.excerpt}</p>
+            <h1 className="mb-6 text-3xl font-black tracking-tight text-slate-950 dark:text-white sm:text-4xl md:text-6xl">{post.title}</h1>
+            <p className="mb-8 max-w-3xl text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-xl sm:leading-8">{post.excerpt}</p>
             <div className="flex flex-wrap items-center gap-5 text-sm font-semibold text-slate-500 dark:text-slate-400">
               <div className="flex items-center gap-2">
                 <User size={18} />
@@ -183,7 +188,7 @@ export default function BlogPost() {
             </div>
           </header>
 
-          <div className="rounded-[2rem] border border-slate-900/10 bg-white p-6 shadow-xl shadow-slate-900/5 dark:border-white/10 dark:bg-slate-950/70 md:p-10">
+          <div className="sm:rounded-[2rem] sm:border sm:border-slate-900/10 sm:bg-white sm:p-6 sm:shadow-xl sm:shadow-slate-900/5 sm:dark:border-white/10 sm:dark:bg-slate-950/70 md:p-10">
             <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
               {post.content}
             </ReactMarkdown>
